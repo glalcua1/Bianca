@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import ProtectedImage from "../protection/ProtectedImage";
@@ -25,12 +25,22 @@ export default function MediaPressCarousel({
   centerCarousel = false,
 }: Props) {
   const hasMultiple = images.length > 1;
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "center",
     loop: hasMultiple,
     skipSnaps: false,
   });
   const [selectedIndex, setSelectedIndex] = useState(0);
+
+  const pauseInactiveVideos = useCallback((activeIndex: number) => {
+    videoRefs.current.forEach((video, index) => {
+      if (!video) return;
+      if (index !== activeIndex && !video.paused) {
+        video.pause();
+      }
+    });
+  }, []);
 
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
@@ -41,8 +51,10 @@ export default function MediaPressCarousel({
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
-    setSelectedIndex(emblaApi.selectedScrollSnap());
-  }, [emblaApi]);
+    const next = emblaApi.selectedScrollSnap();
+    setSelectedIndex(next);
+    pauseInactiveVideos(next);
+  }, [emblaApi, pauseInactiveVideos]);
 
   useEffect(() => {
     if (!emblaApi) return;
@@ -58,7 +70,9 @@ export default function MediaPressCarousel({
   const active = images[selectedIndex];
 
   return (
-    <div className={`relative ${centerCarousel ? "mx-auto w-full max-w-xl lg:max-w-2xl" : ""}`}>
+    <div
+      className={`relative ${centerCarousel ? "mx-auto w-full max-w-xl lg:max-w-2xl" : ""}`}
+    >
       <div
         className="overflow-hidden rounded-sm bg-[#faf8f5] shadow-[0_20px_50px_rgba(29,60,52,0.12)] ring-1 ring-[#766d42]/25"
         ref={emblaRef}
@@ -66,32 +80,50 @@ export default function MediaPressCarousel({
         <ul className="flex touch-pan-y">
           {images.map((image, index) => {
             const frame = image.frame ?? "portrait";
+            const isVideo = Boolean(image.videoSrc);
             return (
-            <li
-              key={image.src}
-              className="min-w-0 shrink-0 grow-0 basis-full"
-              aria-hidden={index !== selectedIndex}
-            >
-              <div
-                className={`relative flex w-full items-center justify-center overflow-hidden bg-[#faf8f5] ${frameClasses[frame]} ${
-                  image.centerInCard ? "mx-auto" : ""
-                }`}
+              <li
+                key={`${image.src}-${image.videoSrc ?? "still"}`}
+                className="min-w-0 shrink-0 grow-0 basis-full"
+                aria-hidden={index !== selectedIndex}
               >
                 <div
-                  className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-[#dccb7b]/40"
-                  aria-hidden
-                />
-                <ProtectedImage
-                  src={image.src}
-                  alt={image.alt}
-                  wrapperClassName="flex size-full items-center justify-center p-3"
-                  className={`max-h-full max-w-full object-contain object-center ${
+                  className={`relative flex w-full items-center justify-center overflow-hidden bg-[#faf8f5] ${frameClasses[frame]} ${
                     image.centerInCard ? "mx-auto" : ""
                   }`}
-                  loading={index === 0 ? "eager" : "lazy"}
-                />
-              </div>
-            </li>
+                >
+                  <div
+                    className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-[#dccb7b]/40"
+                    aria-hidden
+                  />
+                  {isVideo && image.videoSrc ? (
+                    <video
+                      ref={(el) => {
+                        videoRefs.current[index] = el;
+                      }}
+                      className="max-h-full max-w-full object-contain object-center"
+                      controls
+                      playsInline
+                      preload="metadata"
+                      poster={image.src}
+                      title={image.alt}
+                      aria-label={image.alt}
+                    >
+                      <source src={image.videoSrc} type="video/mp4" />
+                    </video>
+                  ) : (
+                    <ProtectedImage
+                      src={image.src}
+                      alt={image.alt}
+                      wrapperClassName="flex size-full items-center justify-center p-3"
+                      className={`max-h-full max-w-full object-contain object-center ${
+                        image.centerInCard ? "mx-auto" : ""
+                      }`}
+                      loading={index === 0 ? "eager" : "lazy"}
+                    />
+                  )}
+                </div>
+              </li>
             );
           })}
         </ul>
@@ -118,7 +150,7 @@ export default function MediaPressCarousel({
             <button
               type="button"
               onClick={scrollPrev}
-              aria-label={`Previous ${label} image`}
+              aria-label={`Previous ${label} media`}
               className="inline-flex size-10 items-center justify-center rounded-full border border-[#766d42]/35 text-[#1d3c34] transition-colors duration-300 hover:border-[#766d42]/60 hover:bg-[#f4f0e6]"
             >
               <ChevronLeft className="size-4" strokeWidth={1.25} />
@@ -127,15 +159,15 @@ export default function MediaPressCarousel({
             <div
               className="flex items-center gap-2"
               role="tablist"
-              aria-label={`${label} images`}
+              aria-label={`${label} media`}
             >
               {images.map((image, index) => (
                 <button
-                  key={image.src}
+                  key={`${image.src}-dot`}
                   type="button"
                   role="tab"
                   aria-selected={index === selectedIndex}
-                  aria-label={`Show image ${index + 1}${image.caption ? `: ${image.caption}` : ""}`}
+                  aria-label={`Show slide ${index + 1}${image.caption ? `: ${image.caption}` : ""}`}
                   onClick={() => scrollTo(index)}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
                     index === selectedIndex
@@ -149,7 +181,7 @@ export default function MediaPressCarousel({
             <button
               type="button"
               onClick={scrollNext}
-              aria-label={`Next ${label} image`}
+              aria-label={`Next ${label} media`}
               className="inline-flex size-10 items-center justify-center rounded-full border border-[#766d42]/35 text-[#1d3c34] transition-colors duration-300 hover:border-[#766d42]/60 hover:bg-[#f4f0e6]"
             >
               <ChevronRight className="size-4" strokeWidth={1.25} />

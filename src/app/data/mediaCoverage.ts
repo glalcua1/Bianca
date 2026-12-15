@@ -1,10 +1,11 @@
 export const MEDIA_SEO = {
   title: "Media | Bianca Diamonds",
   description:
-    "Press and editorial coverage celebrating Bianca Diamonds — plus the most comprehensive podcast on lab-grown diamonds and the changing jewellery industry: a deep conversation on changing mindsets, consumer behaviour and emerging jewellery trends.",
+    "Press, events, and editorial coverage celebrating Bianca Diamonds — Mercedes-Benz Fashion Show jewellery partner films, Cannes moments, and the featured podcast on lab-grown diamonds and the changing jewellery industry.",
 };
 
 export type MediaPressImage = {
+  /** Still image, or poster when `videoSrc` is set */
   src: string;
   alt: string;
   caption?: string;
@@ -12,6 +13,8 @@ export type MediaPressImage = {
   frame?: "portrait" | "wide" | "square";
   /** Centre the slide within the gilt card (wide article screenshots) */
   centerInCard?: boolean;
+  /** Optional self-hosted MP4 — poster uses `src` */
+  videoSrc?: string;
 };
 
 export type MediaPressLink = {
@@ -35,6 +38,59 @@ export type MediaPressItem = {
 };
 
 export const MEDIA_PRESS_ITEMS: MediaPressItem[] = [
+  {
+    id: "mercedes-benz-fashion-show-2026",
+    eyebrow: "Mercedes-Benz · Fashion Show",
+    title: "Bianca Diamonds × Mercedes-Benz Fashion Show",
+    body: "Bianca Diamonds was jewellery partner for the Mercedes-Benz Fashion Show — dressing costume designers and runway looks in certified lab-grown diamond high jewellery. Behind-the-scenes film from @bianca.diamonds captures fittings and emerald-and-diamond suites in motion; creator coverage from Mercedes-Benz Studio follows the house as it turns heads on the luxury runway.",
+    images: [
+      {
+        src: "/media/mercedes-benz-fashion-show/bianca-diamonds-mercedes-benz-fashion-show-partner-poster.jpg",
+        alt: "Behind the scenes — model finishing Bianca Diamonds emerald and diamond jewellery for the Mercedes-Benz Fashion Show",
+        caption: "House reel — jewellery partner",
+        frame: "portrait",
+        videoSrc:
+          "/media/mercedes-benz-fashion-show/bianca-diamonds-mercedes-benz-fashion-show-partner.mp4",
+      },
+      {
+        src: "/media/mercedes-benz-fashion-show/bianca-diamonds-mercedes-benz-studio-exterior-poster.jpg",
+        alt: "Mercedes-Benz Studio exterior with Bianca Diamonds branding for the fashion show collaboration",
+        caption: "Studio coverage reel",
+        frame: "portrait",
+        videoSrc:
+          "/media/mercedes-benz-fashion-show/bianca-diamonds-mercedes-benz-studio-coverage.mp4",
+      },
+      {
+        src: "/media/mercedes-benz-fashion-show/bianca-diamonds-mercedes-benz-emerald-styling.jpg",
+        alt: "Styling moment — emerald chandelier earrings and diamond necklace at the Mercedes-Benz Fashion Show",
+        caption: "Emerald suite — styling",
+        frame: "portrait",
+      },
+      {
+        src: "/media/mercedes-benz-fashion-show/bianca-diamonds-mercedes-benz-studio-emerald-gown.jpg",
+        alt: "Bianca Diamonds emerald and diamond jewellery worn with a forest-green gown at Mercedes-Benz Studio",
+        caption: "Mercedes-Benz Studio",
+        frame: "portrait",
+      },
+      {
+        src: "/media/mercedes-benz-fashion-show/bianca-diamonds-mercedes-benz-model-earrings.jpg",
+        alt: "Close-up of Bianca Diamonds emerald pendant necklace and earrings being fitted before the fashion show",
+        caption: "Fitting — emerald pendant",
+        frame: "portrait",
+      },
+    ],
+    centerCarousel: true,
+    source: "Instagram · @bianca.diamonds",
+    date: "1 December 2026",
+    primaryLink: {
+      href: "https://www.instagram.com/reel/DgaaX0TAqmS/",
+      label: "Watch house reel on Instagram",
+    },
+    secondaryLink: {
+      href: "https://www.instagram.com/reel/DgaxDkcTs8a/",
+      label: "Watch studio coverage",
+    },
+  },
   {
     id: "parag-human-foundation-inspiring-women-2026",
     eyebrow: "Live Hindustan · Press",
@@ -165,7 +221,7 @@ export const MEDIA_PRESS_ITEMS: MediaPressItem[] = [
 export const MEDIA_BRAND_STATEMENT = {
   headline: "In the Press",
   subhead:
-    "Bianca Diamonds is defining a new chapter for lab-grown fine jewellery — IGI-certified stones, atelier craft, and a women-led house recognised on red carpets and in national media.",
+    "Bianca Diamonds is defining a new chapter for lab-grown fine jewellery — IGI-certified stones, atelier craft, and a women-led house recognised on fashion stages, red carpets, and in national media.",
   pillars: [
     {
       title: "Best in Lab-Grown Brilliance",
@@ -180,7 +236,7 @@ export const MEDIA_BRAND_STATEMENT = {
     {
       title: "Global Recognition",
       description:
-        "From the Croisette to national press — coverage that mirrors the house ambition: quiet craft, visible impact.",
+        "From Mercedes-Benz Fashion Show partnerships and the Croisette to national press — quiet craft, visible impact.",
     },
   ],
 };
