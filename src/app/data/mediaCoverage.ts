@@ -1,7 +1,7 @@
 export const MEDIA_SEO = {
   title: "Media | Bianca Diamonds",
   description:
-    "Press, events, and editorial coverage celebrating Bianca Diamonds — Mercedes-Benz Fashion Show jewellery partner films, Cannes moments, and the featured podcast on lab-grown diamonds and the changing jewellery industry.",
+    "Press, events, and editorial coverage celebrating Bianca Diamonds — Retail Jeweller India on the Mercedes-Benz Fashion Show partnership, house films, Cannes moments, and the featured podcast on lab-grown diamonds.",
 };
 
 export type MediaPressImage = {
@@ -38,6 +38,45 @@ export type MediaPressItem = {
 };
 
 export const MEDIA_PRESS_ITEMS: MediaPressItem[] = [
+  {
+    id: "retail-jeweller-india-mercedes-benz-2026",
+    eyebrow: "Retail Jeweller India · Exclusive",
+    title:
+      "Bianca Diamonds taps Mercedes-Benz fashion platform to build brand visibility, aid discovery",
+    body: "Retail Jeweller India Exclusive covers how Gurugram-based Bianca Diamonds — the nine-month-old lab-grown diamond house founded by Shweta Lal — served as exclusive jewellery partner for the Mercedes-Benz Fashion Show at Mercedes-Benz Studio, Gurugram. The feature highlights design-led styling across three designer collections, experiential brand-building, and an early business lead from an attendee the day after the show.",
+    images: [
+      {
+        src: "/media/retail-jeweller-india-bianca-mercedes-benz-2026.jpg",
+        alt: "Retail Jeweller India Exclusive — Bianca Diamonds taps Mercedes-Benz fashion platform feature",
+        caption: "Retail Jeweller India Exclusive",
+        frame: "wide",
+        centerInCard: true,
+      },
+      {
+        src: "/media/retail-jeweller-india-bianca-mercedes-styling.jpg",
+        alt: "Emerald and diamond jewellery styling for the Mercedes-Benz Fashion Show — Bianca Diamonds",
+        caption: "Fashion show styling",
+        frame: "portrait",
+      },
+      {
+        src: "/media/retail-jeweller-india-bianca-mercedes-studio.jpg",
+        alt: "Bianca Diamonds emerald suite at Mercedes-Benz Studio, Gurugram",
+        caption: "Mercedes-Benz Studio",
+        frame: "portrait",
+      },
+    ],
+    centerCarousel: true,
+    source: "Retail Jeweller India",
+    date: "29 December 2026",
+    primaryLink: {
+      href: "https://retailjewellerindia.com/bianca-diamonds-taps-mercedes-benz-fashion-platform-to-build-brand-visibility-aid-discovery/",
+      label: "Read full article on Retail Jeweller India",
+    },
+    secondaryLink: {
+      href: "https://www.instagram.com/reel/DgaaX0TAqmS/",
+      label: "Watch house reel on Instagram",
+    },
+  },
   {
     id: "mercedes-benz-fashion-show-2026",
     eyebrow: "Mercedes-Benz · Fashion Show",
