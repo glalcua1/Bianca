@@ -68,6 +68,27 @@ function figmaAssetPlugin() {
   }
 }
 
+/**
+ * SPA route `/media` collides with `public/media/` in Vite’s public middleware.
+ * Rewrite exact `/media` navigations to index.html; leave `/media/...` assets alone.
+ */
+function spaMediaRoutePlugin() {
+  return {
+    name: 'spa-media-route',
+    configureServer(server: {
+      middlewares: { use: (fn: (req: { url?: string }, res: unknown, next: () => void) => void) => void }
+    }) {
+      server.middlewares.use((req, _res, next) => {
+        const url = req.url ?? ''
+        if (url === '/media' || url === '/media/' || url.startsWith('/media?')) {
+          req.url = '/index.html'
+        }
+        next()
+      })
+    },
+  }
+}
+
 /** Copy URL-referenced public folders into dist (Cannes media, rings, etc.). */
 function copyPublicUrlDirsPlugin() {
   const publicDir = path.resolve(__dirname, 'public')
@@ -119,6 +140,7 @@ export default defineConfig({
     strictPort: true,
   },
   plugins: [
+    spaMediaRoutePlugin(),
     figmaAssetPlugin(),
     copyPublicUrlDirsPlugin(),
     consultationApiPlugin(),
