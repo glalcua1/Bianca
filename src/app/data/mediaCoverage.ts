@@ -46,23 +46,11 @@ export const MEDIA_PRESS_ITEMS: MediaPressItem[] = [
     body: "Retail Jeweller India Exclusive covers how Gurugram-based Bianca Diamonds — the nine-month-old lab-grown diamond house founded by Shweta Lal — served as exclusive jewellery partner for the Mercedes-Benz Fashion Show at Mercedes-Benz Studio, Gurugram. The feature highlights design-led styling across three designer collections, experiential brand-building, and an early business lead from an attendee the day after the show.",
     images: [
       {
-        src: "/media/retail-jeweller-india-bianca-mercedes-benz-2026.jpg",
+        src: "/media/retail-jeweller-india-instagram-mercedes-benz-feature.jpg",
         alt: "Retail Jeweller India Instagram feature — Bianca Diamonds taps Mercedes-Benz fashion platform to build brand visibility, aid discovery",
         caption: "Retail Jeweller India · Instagram",
         frame: "portrait",
         centerInCard: true,
-      },
-      {
-        src: "/media/retail-jeweller-india-bianca-mercedes-styling.jpg",
-        alt: "Emerald and diamond jewellery styling for the Mercedes-Benz Fashion Show — Bianca Diamonds",
-        caption: "Fashion show styling",
-        frame: "portrait",
-      },
-      {
-        src: "/media/retail-jeweller-india-bianca-mercedes-studio.jpg",
-        alt: "Bianca Diamonds emerald suite at Mercedes-Benz Studio, Gurugram",
-        caption: "Mercedes-Benz Studio",
-        frame: "portrait",
       },
     ],
     centerCarousel: true,
