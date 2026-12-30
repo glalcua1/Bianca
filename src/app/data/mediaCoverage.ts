@@ -47,9 +47,9 @@ export const MEDIA_PRESS_ITEMS: MediaPressItem[] = [
     images: [
       {
         src: "/media/retail-jeweller-india-bianca-mercedes-benz-2026.jpg",
-        alt: "Retail Jeweller India Exclusive — Bianca Diamonds taps Mercedes-Benz fashion platform feature",
-        caption: "Retail Jeweller India Exclusive",
-        frame: "wide",
+        alt: "Retail Jeweller India Instagram feature — Bianca Diamonds taps Mercedes-Benz fashion platform to build brand visibility, aid discovery",
+        caption: "Retail Jeweller India · Instagram",
+        frame: "portrait",
         centerInCard: true,
       },
       {
@@ -73,8 +73,8 @@ export const MEDIA_PRESS_ITEMS: MediaPressItem[] = [
       label: "Read full article on Retail Jeweller India",
     },
     secondaryLink: {
-      href: "https://www.instagram.com/reel/DgaaX0TAqmS/",
-      label: "Watch house reel on Instagram",
+      href: "https://www.instagram.com/p/DhhwsEKlYLx/",
+      label: "View on Instagram",
     },
   },
   {
